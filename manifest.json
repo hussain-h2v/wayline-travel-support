@@ -1,0 +1,434 @@
+{
+  "PEO": {
+    "base_unit": "policy_clause",
+    "boundary": [
+      "section_heading"
+    ],
+    "boundary_detection": "regex",
+    "boundary_pattern": "^\\d+\\.\\d+\\s",
+    "document_type": "people_policy",
+    "parser": "pypdf",
+    "fallback": "vision",
+    "strategy": "parent-child",
+    "max_tokens": 175,
+    "similarity_threshold": 0.31,
+    "enrichment": {
+      "document_level": {
+        "summary": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 150
+        },
+        "keywords": {
+          "enabled": true,
+          "method": "llm",
+          "max_keywords": 15
+        },
+        "entities": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "topics": {
+          "enabled": true,
+          "method": "llm"
+        }
+      },
+      "chunk_level": {
+        "cleaning": {
+          "enabled": true,
+          "preserve_original": true,
+          "normalize_whitespace": true,
+          "remove_repeated_headers": true,
+          "remove_repeated_footers": true,
+          "expand_abbreviations": true,
+          "remove_stopwords": false,
+          "lowercase": false,
+          "protected_elements": [
+            "negation",
+            "numbers",
+            "currency",
+            "dates",
+            "error_codes",
+            "version_numbers",
+            "exceptions"
+          ]
+        },
+        "title": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "summary": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 50,
+          "minimum_chunk_tokens": 65
+        },
+        "keywords": {
+          "enabled": true,
+          "method": "llm",
+          "max_keywords": 8
+        },
+        "questions": {
+          "enabled": true,
+          "method": "llm",
+          "max_questions": 5,
+          "require_answerable": true
+        },
+        "entities": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "contextualization": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 75
+        },
+        "information_type": {
+          "enabled": true
+        },
+        "contains_exception": {
+          "enabled": false,
+          "method": "llm"
+        }
+      },
+      "retrieval": {
+        "primary_embedding_field": "contextualized_text",
+        "additional_embedding_fields": [
+          "questions",
+          "chunk_summary"
+        ],
+        "keyword_search_fields": [
+          "original_text",
+          "chunk_title",
+          "keywords"
+        ],
+        "return_field": "original_text"
+      }
+    }
+  },
+  "FAR": {
+    "base_unit": "table_row",
+    "boundary": [
+      "section_heading",
+      "table_row"
+    ],
+    "boundary_detection": "layout",
+    "document_type": "fare_schedule",
+    "parser": "pymupdf",
+    "fallback": "vision",
+    "strategy": "table-aware",
+    "max_tokens": 175,
+    "similarity_threshold": 0.31,
+    "enrichment": {
+      "document_level": {
+        "summary": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 150
+        },
+        "keywords": {
+          "enabled": true,
+          "method": "llm",
+          "max_keywords": 15
+        },
+        "entities": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "topics": {
+          "enabled": true,
+          "method": "llm"
+        }
+      },
+      "chunk_level": {
+        "cleaning": {
+          "enabled": true,
+          "preserve_original": true,
+          "normalize_whitespace": true,
+          "remove_repeated_headers": true,
+          "remove_repeated_footers": true,
+          "expand_abbreviations": true,
+          "remove_stopwords": false,
+          "lowercase": false,
+          "protected_elements": [
+            "negation",
+            "numbers",
+            "currency",
+            "dates",
+            "error_codes",
+            "version_numbers",
+            "exceptions"
+          ]
+        },
+        "title": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "summary": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 50,
+          "minimum_chunk_tokens": 0
+        },
+        "keywords": {
+          "enabled": true,
+          "method": "llm",
+          "max_keywords": 8
+        },
+        "questions": {
+          "enabled": true,
+          "method": "llm",
+          "max_questions": 5,
+          "require_answerable": true
+        },
+        "entities": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "contextualization": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 75
+        },
+        "information_type": {
+          "enabled": true
+        },
+        "contains_exception": {
+          "enabled": false,
+          "method": "llm"
+        }
+      },
+      "retrieval": {
+        "primary_embedding_field": "contextualized_text",
+        "additional_embedding_fields": [
+          "questions",
+          "chunk_summary"
+        ],
+        "keyword_search_fields": [
+          "original_text",
+          "chunk_title",
+          "keywords"
+        ],
+        "return_field": "original_text"
+      }
+    },
+    "parser_overrides": {
+      "FAR-G-2026.pdf": "llamaparse"
+    }
+  },
+  "OPS": {
+    "base_unit": "troubleshooting_step",
+    "boundary": [
+      "section_heading",
+      "table_row"
+    ],
+    "boundary_detection": "regex",
+    "boundary_pattern": "^\\d+\\.\\d+\\s",
+    "document_type": "support_manual",
+    "parser": "pymupdf",
+    "fallback": "vision",
+    "strategy": "structure-aware",
+    "max_tokens": 175,
+    "similarity_threshold": 0.31,
+    "enrichment": {
+      "document_level": {
+        "summary": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 150
+        },
+        "keywords": {
+          "enabled": true,
+          "method": "llm",
+          "max_keywords": 15
+        },
+        "entities": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "topics": {
+          "enabled": true,
+          "method": "llm"
+        }
+      },
+      "chunk_level": {
+        "cleaning": {
+          "enabled": true,
+          "preserve_original": true,
+          "normalize_whitespace": true,
+          "remove_repeated_headers": true,
+          "remove_repeated_footers": true,
+          "expand_abbreviations": false,
+          "remove_stopwords": false,
+          "lowercase": false,
+          "protected_elements": [
+            "negation",
+            "numbers",
+            "currency",
+            "dates",
+            "error_codes",
+            "version_numbers",
+            "exceptions"
+          ]
+        },
+        "title": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "summary": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 50,
+          "minimum_chunk_tokens": 0
+        },
+        "keywords": {
+          "enabled": true,
+          "method": "llm",
+          "max_keywords": 8
+        },
+        "questions": {
+          "enabled": true,
+          "method": "llm",
+          "max_questions": 5,
+          "require_answerable": true
+        },
+        "entities": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "contextualization": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 75
+        },
+        "information_type": {
+          "enabled": true
+        },
+        "contains_exception": {
+          "enabled": false,
+          "method": "llm"
+        }
+      },
+      "retrieval": {
+        "primary_embedding_field": "contextualized_text",
+        "additional_embedding_fields": [
+          "questions",
+          "chunk_summary"
+        ],
+        "keyword_search_fields": [
+          "original_text",
+          "chunk_title",
+          "keywords"
+        ],
+        "return_field": "original_text"
+      }
+    }
+  },
+  "REV": {
+    "base_unit": "speaker_turn",
+    "boundary": [
+      "timestamp"
+    ],
+    "boundary_detection": "regex",
+    "boundary_pattern": "^\\d\\d:\\d\\d:\\d\\d",
+    "document_type": "review_transcript",
+    "parser": "pypdf",
+    "fallback": "vision",
+    "strategy": "semantic",
+    "max_tokens": 175,
+    "similarity_threshold": 0.31,
+    "enrichment": {
+      "document_level": {
+        "summary": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 150
+        },
+        "keywords": {
+          "enabled": true,
+          "method": "llm",
+          "max_keywords": 15
+        },
+        "entities": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "topics": {
+          "enabled": true,
+          "method": "llm"
+        }
+      },
+      "chunk_level": {
+        "cleaning": {
+          "enabled": true,
+          "preserve_original": true,
+          "normalize_whitespace": true,
+          "remove_repeated_headers": true,
+          "remove_repeated_footers": true,
+          "expand_abbreviations": true,
+          "remove_stopwords": false,
+          "lowercase": false,
+          "protected_elements": [
+            "negation",
+            "numbers",
+            "currency",
+            "dates",
+            "error_codes",
+            "version_numbers",
+            "exceptions"
+          ]
+        },
+        "title": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "summary": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 50,
+          "minimum_chunk_tokens": 0
+        },
+        "keywords": {
+          "enabled": true,
+          "method": "llm",
+          "max_keywords": 8
+        },
+        "questions": {
+          "enabled": true,
+          "method": "llm",
+          "max_questions": 5,
+          "require_answerable": true
+        },
+        "entities": {
+          "enabled": true,
+          "method": "llm"
+        },
+        "contextualization": {
+          "enabled": true,
+          "method": "llm",
+          "max_words": 75
+        },
+        "information_type": {
+          "enabled": true
+        },
+        "contains_exception": {
+          "enabled": false,
+          "method": "llm"
+        }
+      },
+      "retrieval": {
+        "primary_embedding_field": "contextualized_text",
+        "additional_embedding_fields": [
+          "questions",
+          "chunk_summary"
+        ],
+        "keyword_search_fields": [
+          "original_text",
+          "chunk_title",
+          "keywords"
+        ],
+        "return_field": "original_text"
+      }
+    }
+  }
+}

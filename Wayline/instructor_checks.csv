@@ -1,0 +1,21 @@
+﻿id,question,expected_evidence,pages
+PEO-11-2025,Does a cancelled December booking raise the 2025 cap?,No. The limit is 12 days.,2–3
+PEO-11-2026,Can an employee returning from 36 approved medical days spanning year-end carry 22 days into 2027?,"Yes, after verification. The exceptional cap is 25 days.",2–3
+PEO-21-2026,Do two missed shifts either side of a weekend require a certificate?,No. The third consecutive scheduled shift triggers it.,1–2
+PEO-31-2026,Does a full-shift hub closure count towards two remote days?,"No, with an official Facilities notice.",1–2
+PEO-41-2026,"Can two staff claim INR 1,650 for one shared cab after a 23:30 shift?","The payer can claim INR 1,650 once with evidence.",1–2
+FAR-D-2025,"Domestic economy, issued in 2025. What is the Standard fee exactly 24 hours before departure without relief?","₹1,500",1
+FAR-D-2026,"Domestic economy, issued in 2026. What is the Standard fee exactly 24 hours before departure without relief?","₹1,700",1
+FAR-G-2026,"Gulf economy, issued in 2026. What is the Standard fee exactly 24 hours before departure without relief?","₹3,000",1
+FAR-S-2026,"Southeast Asia economy, issued in 2026. What is the Standard fee exactly 24 hours before departure without relief?","₹2,800",1
+FAR-E-2026,"Europe premium cabin, issued in 2026. What is the Standard fee exactly 24 hours before departure without relief?","₹7,000",1
+OPS-RF-06,Can I click refund again after E03?,No. Inspect the existing reference and reconcile first.,1
+OPS-TS-06,What does E03 mean in Ticket synchronisation?,Coupon sequence mismatch. Check carrier and local revisions.,1
+OPS-FC-06,Which clock controls an F24 dispute?,"The first recorded request, measured against scheduled departure at origin.",1
+OPS-BT-06,Does B14 prove the bag was lost?,No. Verify the transfer scan and contact the station.,1
+OPS-RX-06,Can a remote lead satisfy the R09 check?,No. A qualified lead must be on site for an open desk.,1
+REV-26-01,Did the team approve a ten-minute retry?,No. Automatic retries remain disabled.,1
+REV-26-02,Can staff automatically delete duplicate sectors?,No. Verify the exchange link before hiding a historical line.,1
+REV-26-03,Was a fifteen-minute grace period adopted?,No. Use the first request time.,1
+REV-26-04,Did the desk adopt a fifteen-minute loss rule?,No. Escalate unanswered traces after 45 minutes.,1
+REV-26-05,Did the team grant everyone a third remote day?,No. Only verified full closures are recoded.,1
